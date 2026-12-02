@@ -3,7 +3,7 @@ import secrets
 import string
 import time
 
-from src.models import ProviderResponse
+from src.api.schemas import ProviderResponse
 from src.utils.exceptions import TransientProviderError
 
 
@@ -35,12 +35,12 @@ class MockClient:
             raise TransientProviderError(f"{self.name} temporary failure")
 
         text = self._generate_string()
-
+        
         latency = time.perf_counter() - start
 
         return ProviderResponse(
             provider=self.name,
-            text=text,
+            response=text,
             latency_seconds=round(latency, 3),
             success=True,
             error=None,

@@ -1,6 +1,6 @@
 import asyncio
 
-from src.models import ProviderResponse
+from src.api.schemas import ProviderResponse
 from src.utils.retry import retry_async
 
 
@@ -8,7 +8,7 @@ class AsyncAggregator:
     def __init__(
         self,
         clients,
-        timeout=3,
+        timeout=60,
         max_attempts=3,
         base_delay=1.0,
         jitter=0.0,
@@ -41,12 +41,13 @@ class AsyncAggregator:
             *tasks,
             return_exceptions=True,
         )
-
+        
         final_results = []
 
         for client, result in zip(
             self.clients,
             response_list,
+            strict=True,
         ):
             if isinstance(result, TimeoutError):
                 final_results.append(

@@ -3,7 +3,7 @@ import time
 import httpx
 
 from src.config import OLLAMA_BASE_URL, OLLAMA_MODEL, REQUEST_TIMEOUT_SECONDS
-from src.models import ProviderResponse
+from src.api.schemas import ProviderResponse
 from src.utils.exceptions import (
     ClientTimeoutError,
     ModelNotFoundError,
@@ -74,7 +74,7 @@ class OllamaClient:
 
         return ProviderResponse(
             provider=self.name,
-            text=data["response"],
+            response=data["response"],
             latency_seconds=latency,
             success=True,
             error=None,
