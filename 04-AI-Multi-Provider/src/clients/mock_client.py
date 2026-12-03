@@ -20,6 +20,7 @@ class MockClient:
         self.should_fail = should_fail
         self.failures_before_success = failures_before_success
         self.attempt_count = 0
+        self.status = "Healthy" if not should_fail else "Unhealthy"
 
     async def generate(self, prompt: str) -> ProviderResponse:
         self.attempt_count += 1

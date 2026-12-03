@@ -27,3 +27,4 @@ class AIInferenceResponse(BaseModel):
     request_id: int
     prompt: str
     responses: list[ProviderResponse]
+    

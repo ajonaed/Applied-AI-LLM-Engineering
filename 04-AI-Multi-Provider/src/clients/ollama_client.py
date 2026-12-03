@@ -24,7 +24,7 @@ class OllamaClient:
         self.base_url = base_url
         self.timeout = timeout
         self.model = model
-
+        self.status = "Healthy"
     async def generate(self, prompt: str) -> ProviderResponse:
         url = f"{self.base_url}/api/generate"
 
