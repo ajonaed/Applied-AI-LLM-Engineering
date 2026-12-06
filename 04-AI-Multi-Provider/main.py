@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-from src.api.routers import health, inference
+from src.api.routers import health, inference, request
 from src.clients.mock_client import MockClient
 from src.clients.ollama_client import OllamaClient
 
@@ -44,3 +44,4 @@ app = FastAPI(lifespan=lifespan)
 
 app.include_router(health.router)
 app.include_router(inference.router)
+app.include_router(request.router)

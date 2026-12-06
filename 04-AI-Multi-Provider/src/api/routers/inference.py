@@ -10,18 +10,6 @@ from ..schemas import AIInferenceRequest, AIInferenceResponse
 
 router = APIRouter(prefix="/inference", tags=["inference"])
 
-
-@router.get("/{request_id}", status_code=status.HTTP_200_OK)
-async def get_inference(request_id: int):
-    """
-    Endpoint to retrieve an inference request by its ID.
-    Returns the inference results for the given request ID.
-    """
-    history = router.app.state.request_history
-    if request_id not in history:
-        return {"error": "Request ID not found"}
-    return history[request_id]
-
 @router.post("", status_code=status.HTTP_200_OK, response_model=AIInferenceResponse)
 async def create_inference(
     prompt: AIInferenceRequest, clients: Annotated[list, Depends(get_clients)], request: Request):
