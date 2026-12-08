@@ -24,6 +24,6 @@ async def get_providers(clients: Annotated[list, Depends(get_clients)]):
     provider_names = [{'Name': client.name, 'Status': client.status} for client in clients]
     if not provider_names:
         return {
-        "providers": []
+        "Providers": []
         }
     return {"Providers": provider_names}

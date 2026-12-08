@@ -1,14 +1,15 @@
 import pytest
 from fastapi.testclient import TestClient
-from main import app
 
-'''Whenever you struggle to write a test case, ask yourself three questions:
-1. What do I need to prepare?
-2. What operation am I testing?
-3. What should happen if the operation works correctly?
-This pattern will help you throughout your software engineering career.'''
+from main import app
+from src.observability import writer
+
 
 @pytest.fixture
-def client():
+def client(monkeypatch, tmp_path):
+    # Keep test inference output separate from the real output.txt.
+    monkeypatch.setattr(writer, "output_file_path", tmp_path / "output.txt")
+
+    # Entering and exiting TestClient runs startup and shutdown.
     with TestClient(app) as test_client:
         yield test_client

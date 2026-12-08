@@ -34,7 +34,7 @@ def mark_start_of_execution():
 
 
 def write_api_output(prompt, resObject, time_elapsed):
-    with open(output_file_path, "a") as file:
+    with open(output_file_path, "a", encoding="utf-8") as file:
         file.write("\nAggregation Results\n")
         file.write("=" * 60)
 

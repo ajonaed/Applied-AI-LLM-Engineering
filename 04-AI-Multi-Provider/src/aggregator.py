@@ -15,7 +15,6 @@ class AsyncAggregator:
     ):
         self.clients = clients
         self.timeout = timeout
-
         self.max_attempts = max_attempts
         self.base_delay = base_delay
         self.jitter = jitter
@@ -25,7 +24,7 @@ class AsyncAggregator:
         tasks = [
             asyncio.wait_for(
                 retry_async(
-                    client.generate,
+                    client.new_operation(),
                     prompt,
                     max_attempts=self.max_attempts,
                     base_delay=self.base_delay,
@@ -41,7 +40,7 @@ class AsyncAggregator:
             *tasks,
             return_exceptions=True,
         )
-        
+
         final_results = []
 
         for client, result in zip(
@@ -53,10 +52,13 @@ class AsyncAggregator:
                 final_results.append(
                     ProviderResponse(
                         provider=client.name,
-                        text=None,
+                        response=None,
                         latency_seconds=None,
                         success=False,
-                        error=(f"{client.name} timed out after {self.timeout} seconds"),
+                        error=(
+                            f"{client.name} timed out "
+                            f"after {self.timeout} seconds"
+                        ),
                     )
                 )
 
@@ -64,7 +66,7 @@ class AsyncAggregator:
                 final_results.append(
                     ProviderResponse(
                         provider=client.name,
-                        text=None,
+                        response=None,
                         latency_seconds=None,
                         success=False,
                         error=str(result),
