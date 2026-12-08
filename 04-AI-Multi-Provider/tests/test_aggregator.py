@@ -30,12 +30,12 @@ async def test_successful_results_are_retained_when_one_provider_fails():
 
     assert results[0].provider == "Failing Client"
     assert results[0].success is False
-    assert "simulated failure" in results[0].error
+    assert "simulated permanent failure" in results[0].error
 
     assert results[1].provider == "Successful Client"
     assert results[1].success is True
     assert results[1].error is None
-    assert results[1].text is not None
+    assert results[1].response is not None
 
 
 @pytest.mark.asyncio
@@ -113,7 +113,7 @@ async def test_failure_information_identifies_provider_and_reason():
 
     assert result.provider == "Broken Provider"
     assert result.success is False
-    assert result.error == "Broken Provider simulated failure"
+    assert result.error == "Broken Provider simulated permanent failure"
 
 
 @pytest.mark.asyncio

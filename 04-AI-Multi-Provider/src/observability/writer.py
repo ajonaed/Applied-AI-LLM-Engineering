@@ -44,7 +44,7 @@ def write_api_output(prompt, resObject, time_elapsed):
             if result.success:
                 file.write("Status   : SUCCESS\n")
                 file.write(f"Latency  : {result.latency_seconds:.2f} seconds\n")
-                file.write(f"Response : {result.text}\n")
+                file.write(f"Response : {result.response}\n")
 
             else:
                 file.write("Status   : FAILED\n")

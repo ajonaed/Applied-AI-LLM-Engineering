@@ -1,5 +1,5 @@
 # pylint: disable=fixme
-
+import time
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, status, Request
@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, status, Request
 from src.aggregator import AsyncAggregator
 from ..dependencies import get_clients
 from ..schemas import AIInferenceRequest, AIInferenceResponse
+from src.observability.writer import write_api_output
 
 router = APIRouter(prefix="/inference", tags=["inference"])
 
@@ -17,6 +18,7 @@ async def create_inference(
     Endpoint to create a new inference request.
     Accepts a prompt and returns the inference results.
     """
+    start = time.perf_counter()
     aggregator = AsyncAggregator(clients)
     results = await aggregator.aggregate(
         prompt.prompt
@@ -24,7 +26,9 @@ async def create_inference(
     history = request.app.state.request_history
     req_id = _get_request_id(history)
     history[req_id] = AIInferenceResponse(request_id=req_id, prompt=prompt.prompt, responses=results)
-        
+    elapsed = time.perf_counter() - start
+
+    write_api_output(prompt.prompt, results, elapsed)
 
     return history[req_id]
 

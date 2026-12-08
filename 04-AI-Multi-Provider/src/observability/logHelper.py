@@ -1,7 +1,7 @@
 import logging
 import json
 import os
-from datetime import datetime
+from datetime import datetime, UTC
 from logging.handlers import TimedRotatingFileHandler
 from pathlib import Path
 
@@ -9,7 +9,7 @@ from pathlib import Path
 class JsonFormatter(logging.Formatter):
     def format(self, record):
         log_record = {
-            "timestamp": datetime.utcnow().isoformat(),  # The .isoformat() makes it a string!,
+            "timestamp": datetime.now(UTC).isoformat(),  # The .isoformat() makes it a string!,
             "level": record.levelname,
             "message": record.getMessage(),
             "logger": record.name,
